@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "name": "orion",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/website/index.html"
+    },
+    {
+      "source": "/axora",
+      "destination": "/website/axora/index.html"
+    },
+    {
+      "source": "/axora/",
+      "destination": "/website/axora/index.html"
+    },
+    {
+      "source": "/invera",
+      "destination": "/website/invera/index.html"
+    },
+    {
+      "source": "/invera/",
+      "destination": "/website/invera/index.html"
+    },
+    {
+      "source": "/axora/(.*)",
+      "destination": "/website/axora/$1"
+    },
+    {
+      "source": "/invera/(.*)",
+      "destination": "/website/invera/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/website/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    }
+  ]
+}

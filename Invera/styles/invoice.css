@@ -1,0 +1,178 @@
+@page {
+  size: Letter;
+  margin: 0.75in;
+}
+
+/* Print-safe, accounting-grade defaults */
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  line-height: 1.25;
+}
+
+.page {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.sender-name {
+  font-weight: 700;
+  font-size: 14pt;
+  margin-bottom: 3px;
+}
+
+.sender-address {
+  font-size: 10.5pt;
+}
+
+.meta {
+  text-align: right;
+  font-size: 10.5pt;
+  min-width: 220px;
+}
+
+.meta-row {
+  margin-bottom: 6px;
+}
+
+.meta-label {
+  font-weight: 700;
+}
+
+.invoice-to {
+  margin-bottom: 22px;
+}
+
+.section-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.to-line {
+  margin: 0;
+}
+
+/* Line items table */
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-top: 8px;
+}
+
+.items-table th,
+.items-table td {
+  border: 1px solid #000;
+  padding: 10px 10px;
+  vertical-align: top;
+}
+
+.items-table thead th {
+  font-weight: 700;
+  text-align: center;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.col-description {
+  width: 80%;
+  text-align: left;
+}
+
+.col-amount {
+  width: 20%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.empty-row td {
+  height: 28px;
+}
+
+/* Below-table block: aligns to the same 80% / 20% columns as items-table */
+.below-table {
+  margin-top: 6px; /* immediate under table */
+}
+
+/* Each line aligns to table columns: left=80% (description area), right=20% (amount area) */
+.below-line {
+  display: grid;
+  grid-template-columns: 80% 20%;
+  align-items: baseline;
+  padding-top: 4px;
+}
+
+.below-left {
+  display: flex;
+  justify-content: flex-end; /* labels sit on the right edge of the 74% column */
+  align-items: baseline;
+  gap: 18px;
+}
+
+.below-line.first .below-left {
+  justify-content: space-between; /* GST left, Subtotal label right (same row) */
+  gap: 12px;
+}
+
+.gst-line {
+  font-size: 9.5pt;
+  white-space: nowrap;
+}
+
+.below-label {
+  font-size: 10.5pt;
+  text-align: right;
+}
+
+.below-amount {
+  font-size: 10.5pt;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.below-line.balance .below-label,
+.below-line.balance .below-amount {
+  font-weight: 700;
+  padding-top: 6px;
+}
+
+/* Footer */
+.footer {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.footer-left {
+  font-size: 9.5pt;
+}
+
+.footer-right {
+  min-width: 200px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.logo {
+  width: 150px;
+  height: auto;
+}
+
+.muted {
+  color: #222;
+}
+
+.mono {
+  font-family: "Courier New", Courier, monospace;
+}
+

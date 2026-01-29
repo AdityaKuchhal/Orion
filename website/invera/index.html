@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invera – Orion | Invoice Generator for Property Management</title>
+    <meta name="description" content="Invera generates monthly PDF invoices for property management. Enter corporation details, fiscal year, and memo; get one PDF per month with correct HST. By Orion.">
+    <meta name="keywords" content="invoice generator, property management, PDF invoices, HST, Orion, Invera">
+    <meta name="author" content="Aditya Kuchhal">
+
+    <meta property="og:title" content="Invera – Orion | Invoice Generator for Property Management">
+    <meta property="og:description" content="Generate monthly PDF invoices for property management with correct HST and professional layout.">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/x-icon" href="assets/invera.ico">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #8b5cf6;
+            --secondary-dark: #6d28d9;
+            --accent: #10b981;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Inter', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo .brand { color: var(--text-secondary); font-weight: 500; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 10rem 0 8rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero .product-of {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .hero .product-of a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .hero .product-of a:hover { text-decoration: underline; }
+
+        .hero .subtitle {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero .description {
+            font-size: clamp(1rem, 2vw, 1.125rem);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.8;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.35);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); }
+
+        .features { padding: 6rem 0; background: var(--bg-primary); }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .feature-icon { font-size: 2rem; margin-bottom: 1.25rem; opacity: 0.8; }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .get-started { padding: 6rem 0; background: var(--bg-secondary); }
+
+        .get-started-content { max-width: 800px; margin: 0 auto; }
+
+        .get-started-content h2 { margin-bottom: 1.5rem; }
+
+        .steps {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .steps h4 {
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .steps ol {
+            padding-left: 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .steps li { margin-bottom: 0.75rem; }
+
+        .rules {
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .rules h3 {
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .rules ul { list-style: none; padding: 0; }
+
+        .rules li {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.75rem;
+        }
+
+        .rules li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .about { padding: 6rem 0; background: var(--bg-primary); }
+
+        .about-content { max-width: 800px; margin: 0 auto; text-align: center; }
+
+        .about-content p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .requirements {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .requirements h4 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .requirements p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .requirements code {
+            background: var(--bg-tertiary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+
+        .footer h3 { font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 700; }
+
+        .footer p { opacity: 0.7; margin-bottom: 0.5rem; font-size: 0.95rem; }
+
+        .footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        .footer a:hover { text-decoration: underline; }
+
+        .footer .version-info {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.6;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav { padding: 0 1rem; }
+            .nav-links { gap: 1.5rem; }
+            .hero { padding: 8rem 0 6rem; margin-top: 60px; }
+            .hero-content { padding: 0 1rem; }
+            .cta-buttons { flex-direction: column; align-items: stretch; }
+            .btn { width: 100%; justify-content: center; }
+            .features-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .feature-card { padding: 2rem; }
+            .container { padding: 0 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.75rem; }
+            .feature-card { padding: 1.5rem; }
+        }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="../index.html" class="logo"><span class="brand">Orion</span> · Invera</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#get-started">Get Started</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="product-of">A product of <a href="../index.html">Orion</a></p>
+            <h1>Invera</h1>
+            <p class="subtitle">Invoice Generator for Property Management</p>
+            <p class="description">
+                Generate monthly PDF invoices with correct HST, professional layout, and your logo.
+                One PDF per month in your fiscal year range – no manual formatting.
+            </p>
+            <div class="cta-buttons">
+                <a href="#get-started" class="btn btn-primary">How It Works</a>
+                <a href="#features" class="btn btn-secondary">Features</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Features</h2>
+            <p class="section-subtitle">Focused on property management invoicing</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">&#128196;</div>
+                    <h3>Monthly PDF Invoices</h3>
+                    <p>Generate one PDF per month for your fiscal year. Invoice numbers follow <code>CorpToken-YYMM</code> (e.g. 961-2510).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128176;</div>
+                    <h3>HST Built In</h3>
+                    <p>Enter total amount inclusive of 13% HST. Invera computes subtotal and tax automatically and prints them on every invoice.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128200;</div>
+                    <h3>Memo Templates</h3>
+                    <p>Use <code>{Month}</code> and <code>{Year}</code> placeholders in your memo (e.g. "Management Fees – {Month} {Year}").</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128193;</div>
+                    <h3>Organized Output</h3>
+                    <p>PDFs are saved under <code>output_folder/CorpToken/invoice_number.pdf</code> so each corporation stays organized.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128274;</div>
+                    <h3>Local &amp; Secure</h3>
+                    <p>Runs on your machine. No cloud uploads. Your data and PDFs stay local.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#127912;</div>
+                    <h3>Dark Mode UI</h3>
+                    <p>PyQt6 desktop app with a clean dark theme. Simple form: corporation, address, fiscal year, memo, amount, output folder.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="get-started" class="get-started">
+        <div class="container">
+            <div class="get-started-content">
+                <h2 class="section-title">Get Started</h2>
+                <p class="section-subtitle">Run Invera from source (Python)</p>
+
+                <div class="requirements">
+                    <h4>Requirements</h4>
+                    <p>Python 3.9+, WeasyPrint (HTML/CSS → PDF), Jinja2 (templating), PyQt6 (desktop UI).</p>
+                </div>
+
+                <div class="steps">
+                    <h4>Usage</h4>
+                    <ol>
+                        <li><strong>Corporation:</strong> Enter name/number (e.g. YRCC 961, TSCC 1704). The last token becomes the Corp Token and folder name.</li>
+                        <li><strong>Address:</strong> Address Line 1 and Address Line 2.</li>
+                        <li><strong>Fiscal Year:</strong> <code>MM/YYYY - MM/YYYY</code> (e.g. 04/2025 - 09/2025). One invoice per month in that range.</li>
+                        <li><strong>Memo:</strong> Use <code>{Month}</code> and <code>{Year}</code> (e.g. "Management Fees - {Month} {Year}").</li>
+                        <li><strong>Total Invoice Amount:</strong> Inclusive of 13% HST. Subtotal and tax are computed.</li>
+                        <li><strong>Output folder:</strong> PDFs go to <code>output_folder/CorpToken/invoice_number.pdf</code>.</li>
+                    </ol>
+                </div>
+
+                <div class="rules">
+                    <h3>Invoice Rules</h3>
+                    <ul>
+                        <li><strong>Invoice #:</strong> CorpToken-YYMM (e.g. 961-2510)</li>
+                        <li><strong>Date:</strong> 1st of the invoice month, MM/DD/YYYY</li>
+                        <li><strong>Tax:</strong> 13% HST only. You enter total; subtotal = Total ÷ 1.13</li>
+                        <li><strong>Logo &amp; GST/HST No.</strong> from config/assets on every invoice</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">About Invera</h2>
+                <p class="section-subtitle">Built for property managers</p>
+
+                <p>
+                    Invera was built to simplify monthly invoice generation for property management.
+                    Instead of copying templates and updating dates and amounts by hand, you enter your fiscal year and memo once;
+                    Invera generates a professional PDF for each month.
+                </p>
+
+                <div class="requirements">
+                    <h4>Project Layout</h4>
+                    <p>Package <code>invera/</code> with config, domain (models, validation), use cases (generate-invoices), adapters (WeasyPrint PDF, PyQt6 UI). Entry point: <code>main.py</code>. Logo and styles in <code>assets/</code> and <code>styles/</code>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Invera</h3>
+            <p>Invoice Generator for Property Management · Part of <a href="../index.html">Orion</a></p>
+            <p>Built by <span class="author">Aditya Kuchhal</span></p>
+            <div class="version-info">
+                <p>Built with PyQt6, WeasyPrint, Jinja2</p>
+                <p>&copy; 2025 Aditya Kuchhal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
